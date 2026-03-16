@@ -7,6 +7,7 @@ import ErrorBoundary from "./panel-app/ErrorBoundary.component";
 import Profiler from "./profiler/profiler.js";
 import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
 import "@reach/tabs/styles.css";
+import "./panel.css";
 
 function PanelRoot(props) {
   const [apps, setApps] = useState();
@@ -58,7 +59,7 @@ function PanelRoot(props) {
           <Tab>Profiler</Tab>
         </TabList>
 
-        <TabPanels style={{ marginTop: "16px" }}>
+        <TabPanels className="tab-panels">
           <TabPanel>
             <Apps apps={apps} theme={props.theme} />
           </TabPanel>
@@ -72,7 +73,18 @@ function PanelRoot(props) {
 }
 
 async function getApps(setAppsFn) {
-  const results = await evalDevtoolsCmd(`exposedMethods.getRawAppData()`);
+  const results = await evalDevtoolsCmd(
+    `exposedMethods.getRawAppData().map(function(app) {
+      return {
+        name: app.name,
+        status: app.status,
+        devtools: {
+          activeWhenForced: app.devtools && app.devtools.activeWhenForced,
+          overlays: app.devtools && app.devtools.overlays
+        }
+      };
+    })`
+  );
   setAppsFn(results);
 }
 

@@ -50,7 +50,7 @@ export default function Apps(props) {
             value={overlaysEnabled}
             onChange={(e) => setOverlaysEnabled(e.target.value)}
           >
-            <legend style={{ display: "inline" }}>Overlays</legend>
+            <legend className="legend-inline">Overlays</legend>
             <ToggleOption value={OFF}>Off</ToggleOption>
             <ToggleOption value={ON}>On</ToggleOption>
             <ToggleOption value={LIST}>List Hover</ToggleOption>
@@ -249,5 +249,9 @@ body.dark {
 
 & .import-override:focus {
   border-color: var(--blue);
+}
+
+& .legend-inline {
+  display: inline;
 }
 `;

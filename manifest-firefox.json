@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "single-spa Inspector (Firefox)",
+  "version": "0.5.0",
+  "description": "A devtools panel for single-spa applications (Firefox build)",
+  "icons": {
+    "48": "./logo-white-bgblue.png",
+    "96": "./logo-white-bgblue.png"
+  },
+  "devtools_page": "./build/main.html",
+  "background": {
+    "scripts": ["./build/backgroundScript.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "js": ["./build/contentScript.js"]
+    }
+  ],
+  "permissions": ["<all_urls>"],
+  "applications": {
+    "gecko": {
+      "id": "single-spa-inspector@example.com",
+      "strict_min_version": "42.0"
+    }
+  }
+}

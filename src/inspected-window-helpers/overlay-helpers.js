@@ -85,44 +85,41 @@ export function setupOverlayHelpers() {
       " "
     )}`;
 
-    // setup main overlay div
-    const domStr = `
-      <div
-        class="${className}"
-        style="
-          background: ${backgroundColor};
-          height: ${options.height || height + "px"};
-          left: ${options.left || left + "px"};
-          pointer-events: none;
-          position: ${options.position || "absolute"};
-          top: ${options.top || top + "px"};
-          width: ${options.width || width + "px"};
-          z-index: ${options.zIndex || 40};
-        "
-      >
-        <div style="
-          align-items: center;
-          color: ${
-            options.color || options.textColor || getColorFromString(appName, 1)
-          };
-          display: flex;
-          flex-direction: ${node.clientHeight > 80 ? "column" : "row"};
-          font-size: 2rem;
-          font-weight: bold;
-          height: 100%;
-          justify-content: center;
-        ">
-          <div>${appName}</div>
-          ${
-            options.textBlocks && options.textBlocks.length >= 1
-              ? options.textBlocks.map((textBlock) => `<div>${textBlock}</div>`)
-              : ""
-          }
-        </div>
-      </div>
-    `;
-    const overlayEl = new DOMParser().parseFromString(domStr, "text/html").body
-      .firstChild;
+    // setup main overlay div via CSSOM (avoids inline style= attributes blocked by CSP)
+    const overlayEl = document.createElement("div");
+    overlayEl.className = className;
+    overlayEl.style.background = backgroundColor;
+    overlayEl.style.height = options.height || height + "px";
+    overlayEl.style.left = options.left || left + "px";
+    overlayEl.style.pointerEvents = "none";
+    overlayEl.style.position = options.position || "absolute";
+    overlayEl.style.top = options.top || top + "px";
+    overlayEl.style.width = options.width || width + "px";
+    overlayEl.style.zIndex = options.zIndex || 40;
+
+    const innerDiv = document.createElement("div");
+    innerDiv.style.alignItems = "center";
+    innerDiv.style.color = options.color || options.textColor || getColorFromString(appName, 1);
+    innerDiv.style.display = "flex";
+    innerDiv.style.flexDirection = node.clientHeight > 80 ? "column" : "row";
+    innerDiv.style.fontSize = "2rem";
+    innerDiv.style.fontWeight = "bold";
+    innerDiv.style.height = "100%";
+    innerDiv.style.justifyContent = "center";
+
+    const nameDiv = document.createElement("div");
+    nameDiv.textContent = appName;
+    innerDiv.appendChild(nameDiv);
+
+    if (options.textBlocks && options.textBlocks.length >= 1) {
+      options.textBlocks.forEach(function (textBlock) {
+        const blockDiv = document.createElement("div");
+        blockDiv.textContent = textBlock;
+        innerDiv.appendChild(blockDiv);
+      });
+    }
+
+    overlayEl.appendChild(innerDiv);
 
     existingOverlay
       ? node.replaceChild(overlayEl, existingOverlay)

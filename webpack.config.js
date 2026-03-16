@@ -3,6 +3,7 @@ const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 module.exports = {
   mode: "development",
+ // devtool: 'cheap-module-source-map',
   entry: {
     contentScript: "./src/content_script.js",
     backgroundScript: "./src/background_script.js",
@@ -14,6 +15,11 @@ module.exports = {
       patterns: [
         { from: path.resolve(__dirname, "src/panel.html") },
         { from: path.resolve(__dirname, "src/main.html") },
+        { from: path.resolve(__dirname, "src/panel-base.css") },
+        {
+          from: path.resolve(__dirname, "src/inject"),
+          to: path.resolve(__dirname, "build/inject"),
+        },
       ],
     }),
   ],

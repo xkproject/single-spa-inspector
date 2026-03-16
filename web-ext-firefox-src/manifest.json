@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "single-spa Inspector (Firefox lint copy)",
+  "version": "0.5.0",
+  "description": "A devtools panel for single-spa applications (lint-suited manifest)",
+  "icons": {
+    "48": "../logo-white-bgblue.png",
+    "96": "../logo-white-bgblue.png"
+  },
+  "devtools_page": "./panel.html",
+  "background": {
+    "scripts": ["./backgroundScript.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "js": ["./contentScript.js"]
+    }
+  ],
+  "permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    "inject/install-devtools.js",
+    "inject/force-mount-unmount.js",
+    "inject/overlay-helpers.js"
+  ]
+}

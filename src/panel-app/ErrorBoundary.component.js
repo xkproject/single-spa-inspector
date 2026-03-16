@@ -15,11 +15,7 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.caughtError) {
       // You can render any custom fallback UI
       return (
-        <div
-          style={{
-            padding: "16px",
-          }}
-        >
+        <div className="error-boundary">
           <h1>single-spa Inspector broke!</h1>
           <p>
             Please close and repopen the devtools to get this working again.
